@@ -34,11 +34,53 @@
             box-shadow: 0 10px 30px rgba(0,0,0,0.2);
         }
 
+        /* ================================
+           METEO
+        ================================= */
+
+        .meteo {
+            background: linear-gradient(135deg, #2196f3, #00c6ff);
+            color: white;
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .meteo h3 {
+            margin: 0 0 10px;
+            font-size: 18px;
+        }
+
+        .temperature {
+            font-size: 35px;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .condition {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .details-meteo {
+            font-size: 14px;
+        }
+
+        /* ================================
+           TITRES
+        ================================= */
+
         h1,
         h2 {
             text-align: center;
             color: #333;
         }
+
+        /* ================================
+           FORMULAIRE
+        ================================= */
 
         .champ {
             margin-bottom: 18px;
@@ -60,16 +102,20 @@
             font-size: 15px;
         }
 
-        textarea {
-            resize: vertical;
-            min-height: 100px;
-        }
-
         input:focus,
         textarea:focus {
             outline: none;
             border-color: #2196f3;
         }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* ================================
+           BOUTONS
+        ================================= */
 
         button {
             width: 100%;
@@ -86,6 +132,18 @@
         button:hover {
             background: #1976d2;
         }
+
+        .retour {
+            background: #777;
+        }
+
+        .retour:hover {
+            background: #555;
+        }
+
+        /* ================================
+           PAIEMENT
+        ================================= */
 
         #paiement {
             display: none;
@@ -106,22 +164,12 @@
             margin: 20px 0;
         }
 
-        .retour {
-            background: #777;
-        }
-
-        .retour:hover {
-            background: #555;
-        }
-
-
-        /* =====================================
-           BOUTON WHATSAPP FLOTTANT
-        ===================================== */
+        /* ================================
+           WHATSAPP
+        ================================= */
 
         .whatsapp-button {
             position: fixed;
-
             right: 25px;
             bottom: 25px;
 
@@ -129,7 +177,6 @@
             height: 65px;
 
             background-color: #25D366;
-
             border-radius: 50%;
 
             display: flex;
@@ -137,7 +184,6 @@
             align-items: center;
 
             color: white;
-
             font-size: 32px;
 
             cursor: pointer;
@@ -145,21 +191,13 @@
             box-shadow: 0 5px 15px rgba(0,0,0,0.3);
 
             z-index: 9999;
-
-            transition: transform 0.3s;
         }
 
         .whatsapp-button:hover {
             transform: scale(1.1);
         }
 
-
-        /* =====================================
-           FENÊTRE CHAT
-        ===================================== */
-
         .chat-box {
-
             position: fixed;
 
             right: 25px;
@@ -181,9 +219,7 @@
         }
 
         .chat-header {
-
             background: #25D366;
-
             color: white;
 
             padding: 15px;
@@ -191,66 +227,43 @@
             font-weight: bold;
 
             display: flex;
-
             justify-content: space-between;
-
             align-items: center;
         }
 
         .chat-close {
-
             cursor: pointer;
-
             font-size: 20px;
         }
 
         .chat-content {
-
             padding: 15px;
         }
 
-        .chat-content textarea {
-
-            width: 100%;
-
-            min-height: 100px;
-
-            margin-bottom: 10px;
-        }
-
         .whatsapp-send {
-
             background: #25D366;
         }
 
         .whatsapp-send:hover {
-
             background: #1ebe5d;
         }
 
-
-        /* =====================================
+        /* ================================
            RESPONSIVE
-        ===================================== */
+        ================================= */
 
         @media (max-width: 500px) {
 
             .chat-box {
-
                 right: 10px;
-
                 bottom: 90px;
-
                 width: calc(100% - 20px);
             }
 
             .whatsapp-button {
-
                 right: 15px;
-
                 bottom: 15px;
             }
-
         }
 
     </style>
@@ -263,10 +276,32 @@
 
 <div class="container">
 
+    <!-- ================================
+         METEO
+    ================================= -->
 
-    <!-- ================================= -->
-    <!-- INSCRIPTION -->
-    <!-- ================================= -->
+    <div class="meteo">
+
+        <h3>🌤️ Météo actuelle</h3>
+
+        <div class="temperature" id="temperature">
+            --°C
+        </div>
+
+        <div class="condition" id="condition">
+            Chargement...
+        </div>
+
+        <div class="details-meteo" id="detailsMeteo">
+            Humidité : --%
+        </div>
+
+    </div>
+
+
+    <!-- ================================
+         INSCRIPTION
+    ================================= -->
 
     <div id="inscription">
 
@@ -342,7 +377,7 @@
             </div>
 
 
-            <button type="submit">
+            <button type="submit" id="boutonInscription">
 
                 S'inscrire
 
@@ -356,22 +391,16 @@
     </div>
 
 
-
-    <!-- ================================= -->
-    <!-- PAIEMENT -->
-    <!-- ================================= -->
+    <!-- ================================
+         PAIEMENT
+    ================================= -->
 
     <div id="paiement">
 
-        <h2>
-            Paiement en ligne
-        </h2>
-
+        <h2>Paiement en ligne</h2>
 
         <p style="text-align:center;">
-
             Votre inscription a été enregistrée.
-
         </p>
 
 
@@ -383,7 +412,6 @@
 
 
         <form id="paiementFormulaire">
-
 
             <div class="champ">
 
@@ -437,7 +465,6 @@
 
             </button>
 
-
         </form>
 
 
@@ -458,15 +485,11 @@
 </div>
 
 
+<!-- ================================
+     CHAT WHATSAPP
+================================= -->
 
-<!-- =====================================
-     FENÊTRE WHATSAPP
-===================================== -->
-
-<div
-    class="chat-box"
-    id="chatBox"
->
+<div class="chat-box" id="chatBox">
 
     <div class="chat-header">
 
@@ -476,9 +499,10 @@
 
         <span
             class="chat-close"
-            id="fermerChat"
-        >
+            id="fermerChat">
+
             ×
+
         </span>
 
     </div>
@@ -504,8 +528,7 @@
 
         <button
             class="whatsapp-send"
-            id="envoyerWhatsApp"
-        >
+            id="envoyerWhatsApp">
 
             💬 Envoyer sur WhatsApp
 
@@ -516,32 +539,28 @@
 </div>
 
 
-
-<!-- =====================================
-     BOUTON WHATSAPP FLOTTANT
-===================================== -->
+<!-- ================================
+     BOUTON WHATSAPP
+================================= -->
 
 <div
     class="whatsapp-button"
     id="ouvrirChat"
-    title="Nous contacter sur WhatsApp"
->
+    title="Nous contacter sur WhatsApp">
 
     💬
 
 </div>
 
 
-
 <script>
-
 
 /* ==========================================
    GOOGLE APPS SCRIPT
 ========================================== */
 
 const URL_SCRIPT =
-"https://script.google.com/macros/s/AKfycbxMrMpczncDkh6-b5FfMOSbxz11lSkrWuTNjUrSr1s7CUdsYUELTOj5zTlK1ZZOdzWfvA/exec";
+"https://script.google.com/macros/s/AKfycbyavl-BjC96FLwyFJpz3ypOFMQ9KxJYvS0KU-iA8tUF3tfo49bKH96Wuc_HN3OcwC9M/exec";
 
 
 /* ==========================================
@@ -550,19 +569,25 @@ const URL_SCRIPT =
 
 document
 .getElementById("formulaire")
-.addEventListener("submit", function(e) {
+.addEventListener("submit", async function(e) {
 
     e.preventDefault();
 
+    const resultat =
+        document.getElementById("resultat");
+
+    const bouton =
+        document.getElementById("boutonInscription");
+
 
     const nom =
-        document.getElementById("nom").value;
+        document.getElementById("nom").value.trim();
 
     const email =
-        document.getElementById("email").value;
+        document.getElementById("email").value.trim();
 
     const telephone =
-        document.getElementById("telephone").value;
+        document.getElementById("telephone").value.trim();
 
     const motdepasse =
         document.getElementById("motdepasse").value;
@@ -581,93 +606,138 @@ document
     };
 
 
-    fetch(URL_SCRIPT, {
+    resultat.style.color = "blue";
 
-        method: "POST",
+    resultat.textContent =
+        "Enregistrement en cours...";
 
-        body: JSON.stringify(donnees)
+    bouton.disabled = true;
 
-    })
-
-    .then(response => response.json())
-
-    .then(data => {
+    bouton.textContent =
+        "Enregistrement...";
 
 
-        if (data.success) {
+    try {
+
+        const response = await fetch(URL_SCRIPT, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type":
+                    "text/plain;charset=utf-8"
+            },
+
+            body: JSON.stringify(donnees)
+
+        });
+
+
+        const texte =
+            await response.text();
+
+
+        console.log(
+            "Réponse Google Apps Script :",
+            texte
+        );
+
+
+        let data;
+
+
+        try {
+
+            data =
+                JSON.parse(texte);
+
+        } catch (erreurJSON) {
+
+            console.error(
+                "Réponse non JSON :",
+                texte
+            );
+
+            throw new Error(
+                "Google Apps Script ne renvoie pas une réponse JSON."
+            );
+
+        }
+
+
+        if (data.success === true) {
+
+            resultat.style.color =
+                "green";
+
+            resultat.textContent =
+                "Inscription réussie !";
 
 
             document
-            .getElementById("resultat")
-            .style.color = "green";
+                .getElementById("nomPaiement")
+                .value = nom;
 
 
             document
-            .getElementById("resultat")
-            .textContent =
-            "Inscription réussie !";
+                .getElementById("emailPaiement")
+                .value = email;
 
 
-            document
-            .getElementById("nomPaiement")
-            .value = nom;
+            setTimeout(function() {
+
+                document
+                    .getElementById("inscription")
+                    .style.display = "none";
 
 
-            document
-            .getElementById("emailPaiement")
-            .value = email;
+                document
+                    .getElementById("paiement")
+                    .style.display = "block";
 
-
-            document
-            .getElementById("inscription")
-            .style.display = "none";
-
-
-            document
-            .getElementById("paiement")
-            .style.display = "block";
+            }, 800);
 
 
         } else {
 
+            resultat.style.color =
+                "red";
 
-            document
-            .getElementById("resultat")
-            .style.color = "red";
-
-
-            document
-            .getElementById("resultat")
-            .textContent =
-            "Erreur : " + data.message;
+            resultat.textContent =
+                "Erreur : " +
+                (data.message ||
+                "Erreur inconnue.");
 
         }
 
-    })
 
-    .catch(error => {
-
+    } catch (error) {
 
         console.error(
-            "Erreur :",
+            "Erreur complète :",
             error
         );
 
 
-        document
-        .getElementById("resultat")
-        .style.color = "red";
+        resultat.style.color =
+            "red";
 
 
-        document
-        .getElementById("resultat")
-        .textContent =
-        "Erreur de connexion au serveur.";
+        resultat.textContent =
+            "Erreur : " +
+            error.message;
 
-    });
+
+    } finally {
+
+        bouton.disabled = false;
+
+        bouton.textContent =
+            "S'inscrire";
+
+    }
 
 });
-
 
 
 /* ==========================================
@@ -682,13 +752,19 @@ document
 
 
     const nom =
-        document.getElementById("nomPaiement").value;
+        document
+        .getElementById("nomPaiement")
+        .value;
 
     const email =
-        document.getElementById("emailPaiement").value;
+        document
+        .getElementById("emailPaiement")
+        .value;
 
     const montant =
-        document.getElementById("montant").value;
+        document
+        .getElementById("montant")
+        .value;
 
 
     console.log("Nom :", nom);
@@ -698,24 +774,19 @@ document
     console.log("Montant :", montant);
 
 
-    document
-    .getElementById("messagePaiement")
-    .style.color = "green";
+    const messagePaiement =
+        document
+        .getElementById("messagePaiement");
 
 
-    document
-    .getElementById("messagePaiement")
-    .textContent =
-    "Préparation du paiement...";
+    messagePaiement.style.color =
+        "green";
 
 
-    /*
-       CONNECTER ICI
-       TON VRAI SERVICE DE PAIEMENT
-    */
+    messagePaiement.textContent =
+        "Préparation du paiement...";
 
 });
-
 
 
 /* ==========================================
@@ -726,28 +797,25 @@ document
 .getElementById("retourInscription")
 .addEventListener("click", function() {
 
+    document
+        .getElementById("paiement")
+        .style.display = "none";
+
 
     document
-    .getElementById("paiement")
-    .style.display = "none";
-
-
-    document
-    .getElementById("inscription")
-    .style.display = "block";
+        .getElementById("inscription")
+        .style.display = "block";
 
 });
 
 
-
 /* ==========================================
-   OUVRIR CHAT WHATSAPP
+   OUVRIR WHATSAPP
 ========================================== */
 
 document
 .getElementById("ouvrirChat")
 .addEventListener("click", function() {
-
 
     const chat =
         document.getElementById("chatBox");
@@ -766,9 +834,8 @@ document
 });
 
 
-
 /* ==========================================
-   FERMER CHAT
+   FERMER WHATSAPP
 ========================================== */
 
 document
@@ -776,21 +843,19 @@ document
 .addEventListener("click", function() {
 
     document
-    .getElementById("chatBox")
-    .style.display = "none";
+        .getElementById("chatBox")
+        .style.display = "none";
 
 });
 
 
-
 /* ==========================================
-   ENVOYER MESSAGE WHATSAPP
+   ENVOYER WHATSAPP
 ========================================== */
 
 document
 .getElementById("envoyerWhatsApp")
 .addEventListener("click", function() {
-
 
     const message =
         document
@@ -809,15 +874,6 @@ document
 
     }
 
-
-    /*
-       Numéro WhatsApp Burundi
-       Format international :
-       +257 62422439
-
-       Pour WhatsApp :
-       25762422439
-    */
 
     const numeroWhatsApp =
         "25762422439";
@@ -841,8 +897,191 @@ document
 
 });
 
+
+/* ==========================================
+   MÉTÉO
+========================================== */
+
+function chargerMeteo(latitude, longitude) {
+
+    const url =
+        "https://api.open-meteo.com/v1/forecast" +
+        "?latitude=" + latitude +
+        "&longitude=" + longitude +
+        "&current=temperature_2m,relative_humidity_2m,weather_code" +
+        "&timezone=auto";
+
+
+    fetch(url)
+
+        .then(response => {
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Impossible de récupérer la météo."
+                );
+
+            }
+
+            return response.json();
+
+        })
+
+        .then(data => {
+
+            const temperature =
+                data.current.temperature_2m;
+
+
+            const humidite =
+                data.current.relative_humidity_2m;
+
+
+            const code =
+                data.current.weather_code;
+
+
+            let condition = "";
+
+
+            if (code === 0) {
+
+                condition =
+                    "☀️ Ciel dégagé";
+
+            }
+            else if (code <= 3) {
+
+                condition =
+                    "🌤️ Partiellement nuageux";
+
+            }
+            else if (code <= 48) {
+
+                condition =
+                    "🌫️ Brouillard";
+
+            }
+            else if (code <= 67) {
+
+                condition =
+                    "🌧️ Pluie";
+
+            }
+            else if (code <= 77) {
+
+                condition =
+                    "❄️ Neige";
+
+            }
+            else if (code <= 82) {
+
+                condition =
+                    "🌦️ Averses";
+
+            }
+            else if (code <= 99) {
+
+                condition =
+                    "⛈️ Orage";
+
+            }
+            else {
+
+                condition =
+                    "🌤️ Conditions variables";
+
+            }
+
+
+            document
+                .getElementById("temperature")
+                .textContent =
+                temperature + "°C";
+
+
+            document
+                .getElementById("condition")
+                .textContent =
+                condition;
+
+
+            document
+                .getElementById("detailsMeteo")
+                .textContent =
+                "💧 Humidité : " +
+                humidite +
+                "%";
+
+        })
+
+        .catch(error => {
+
+            console.error(
+                "Erreur météo :",
+                error
+            );
+
+
+            document
+                .getElementById("condition")
+                .textContent =
+                "Impossible de charger la météo.";
+
+        });
+
+}
+
+
+/* ==========================================
+   LOCALISATION
+========================================== */
+
+if (navigator.geolocation) {
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+
+            const latitude =
+                position.coords.latitude;
+
+
+            const longitude =
+                position.coords.longitude;
+
+
+            chargerMeteo(
+                latitude,
+                longitude
+            );
+
+        },
+
+        function() {
+
+            chargerMeteo(
+                -3.3822,
+                29.3644
+            );
+
+        }
+
+    );
+
+} else {
+
+    chargerMeteo(
+        -3.3822,
+        29.3644
+    );
+
+}
+
 </script>
 
 
 </body>
+
 </html>
